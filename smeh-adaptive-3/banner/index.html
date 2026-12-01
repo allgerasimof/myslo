@@ -276,8 +276,8 @@ banner.addEventListener('click', event => {
     }
   });
 
-  sheet.src = 'assets/intro_sheet.png';
-  closeup.src = 'assets/intro_krosh.png';
+  sheet.src = 'assets/intro_sheet_brandbook_v5.png';
+  closeup.src = 'assets/intro_krosh_brandbook_v5.png';
   Promise.all([sheet.decode(), closeup.decode(),
     ...Array.from(banner.querySelectorAll('img'), img => img.decode().catch(() => {}))
   ]).then(() => {
