@@ -177,11 +177,30 @@
 }
 
 @media (min-height: 221px) and (max-height: 340px) and (min-aspect-ratio: 7/2) {
+  .scene:nth-child(2) {
+    background-image: url('assets/terrace_original.jpg');
+    scale: -1 1;
+    background-position: center 76%;
+  }
+
   .shade {
     background: linear-gradient(90deg, rgba(10,27,44,.82), rgba(10,27,44,.53) 22%, rgba(10,27,44,0) 48%);
   }
   .content { width: min(45%, 530px); }
   .message { max-width: 370px; }
+}
+
+@media (min-height: 270px) and (max-height: 340px) and (min-aspect-ratio: 7/2) {
+  .content {
+    --content-inset: 48px;
+    padding: var(--content-inset);
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .eyebrow { font-size: 15px; }
+  .brand img { max-width: 220px; }
+  .message { font-size: clamp(22px, 9.3vh, 29px); }
+  .cta { padding: 8px 16px; font-size: 14px; }
 }
 </style></head><body><a class="banner" id="banner" href="%banner.reference_mrc_user1%" target="%banner.target%" rel="noopener" aria-label="Перейти к проекту Адрес. Тула"><div class="scene"></div><div class="scene"></div><div class="scene"></div><div class="shade"></div><div class="content"><div class="eyebrow">Спецпроект Myslo</div><div class="brand"><img src="assets/adres_white.svg" alt="АДРЕС. ТУЛА" style="display:block;width:clamp(125px,24vw,250px);height:auto;image-rendering:auto"></div><div class="rule"></div><div class="message">Всё о новостройках Тулы <span class="keep-together">на одной</span> платформе</div><div class="cta">Смотреть новостройки →</div></div><canvas class="snow" aria-hidden="true"></canvas></a><script nonce="%request.eid1%">
 const banner = document.getElementById('banner');
