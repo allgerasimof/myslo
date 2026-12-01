@@ -22,12 +22,12 @@ body { font: 14px Arial,sans-serif }
 }
 img { display:block; object-fit:contain }
 .brands {
-  position:absolute; top:4.5%; left:5%; right:5%; height:10%;
+  position:absolute; top:4.5%; left:5%; right:5%; height:10%; z-index:6;
   display:grid; grid-template-columns:1fr 1.8fr 1fr; gap:9%; align-items:center;
 }
 .brands img { width:100%; height:100%; min-height:0; max-height:100%; object-fit:contain }
 .copy {
-  position:absolute; top:18%; left:6%; width:88%; height:24%; z-index:2;
+  position:absolute; top:18%; left:6%; width:88%; height:24%; z-index:6;
   display:grid; grid-template-rows:15% 61% 24%; justify-items:center; align-items:center;
 }
 .show { width:95%; height:100% }
@@ -38,9 +38,9 @@ img { display:block; object-fit:contain }
 .krosh { left:-5%; height:47%; animation:bob 4s ease-in-out infinite; }
 .nyusha { right:-2%; height:43%; animation:bob 4.8s ease-in-out -.7s infinite; }
 @keyframes bob { 0%,100% { transform:translateY(0) rotate(0) } 50% { transform:translateY(-2.6%) rotate(1.4deg) } }
-.age { position:absolute; right:4%; bottom:5%; width:clamp(19px,7vw,38px); z-index:3 }
+.age { position:absolute; right:4%; bottom:5%; width:clamp(19px,7vw,38px); z-index:6 }
 .legal {
-  position:absolute; bottom:1.3%; inset-inline:4%; z-index:3;
+  position:absolute; bottom:1.3%; inset-inline:4%; z-index:6;
   display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 .7em;
   font-size:clamp(6px,1.38vw,8px); line-height:1.1;
 }
@@ -54,6 +54,9 @@ img { display:block; object-fit:contain }
   .krosh { left:6%; height:58%; bottom:6% }
   .nyusha { right:8%; height:53%; bottom:6% }
   .tent { right:0; height:53%; bottom:10% }
+}
+@media (min-aspect-ratio:4/5) and (max-aspect-ratio:6/5) and (max-height:340px) {
+  .brands { top:4%; height:12%; gap:5%; grid-template-columns:1fr 1.65fr 1fr }
 }
 @media (max-aspect-ratio:1/2) {
   .brands { top:4%; height:8% }
@@ -81,7 +84,7 @@ img { display:block; object-fit:contain }
   pointer-events:none; visibility:hidden;
 }
 .banner.playing .intro-canvas { visibility:visible }
-.banner.playing:not(.revealing) > :not(.backdrop):not(.intro-canvas) { visibility:hidden }
+.banner.playing:not(.revealing) > :not(.backdrop):not(.intro-canvas):not(.snowfall) { visibility:hidden }
 .banner.revealing > .brands,
 .banner.revealing > .copy,
 .banner.revealing > .tent,
@@ -103,11 +106,11 @@ img { display:block; object-fit:contain }
   100% { translate:0 0; scale:1 }
 }
 @media (prefers-reduced-motion:reduce) {
-  .banner.revealing > :not(.backdrop):not(.intro-canvas) { animation:none }
+  .banner.revealing > :not(.backdrop):not(.intro-canvas):not(.snowfall) { animation:none }
 }
 
 .snowfall { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
-.snowfall.near { z-index:1 }
+.snowfall.near { z-index:5 }
 .flake {
   position:absolute; top:-10px; left:var(--left);
   width:var(--size); height:var(--size); border-radius:50%;
@@ -128,7 +131,6 @@ img { display:block; object-fit:contain }
   100% { transform:translate(0,calc(100vh + 20px)) }
 }
 @media (prefers-reduced-motion:reduce) { .snowfall { display:none } }
-.banner.playing:not(.revealing) > .snowfall { visibility:visible }
 </style>
 </head>
 <body>
