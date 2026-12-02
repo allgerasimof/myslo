@@ -150,7 +150,7 @@ img { display:block; object-fit:contain }
   <div class="copy">
     <img class="show" src="assets/show.png" alt="Цирковое новогоднее шоу">
     <img class="title" src="assets/title.png" alt="Главная ёлка Тулы">
-    <img class="date" src="assets/date.png" alt="С 11 декабря по 10 января">
+    <img class="date" src="assets/date_centered.png" alt="С 11 декабря по 10 января">
   </div>
   <img class="age" src="assets/age.png" alt="0+">
   <div class="legal">
@@ -175,7 +175,7 @@ banner.addEventListener('click', event => {
   const lerp = (a, b, t) => a + (b - a) * t;
   const revealAt = 2940;
   const finishAt = 3270;
-  let width, height, start, frameRequest, readyTimeout, stopped = false;
+  let width, height, start, frameRequest, stopped = false;
 
   function resize() {
     width = banner.clientWidth;
@@ -244,7 +244,6 @@ banner.addEventListener('click', event => {
 
   function finish() {
     stopped = true;
-    clearTimeout(readyTimeout);
     cancelAnimationFrame(frameRequest);
     observer.disconnect();
     banner.classList.remove('playing');
@@ -252,6 +251,7 @@ banner.addEventListener('click', event => {
   }
 
   function tick(now) {
+    start ??= now;
     const elapsed = now - start;
     if (elapsed >= finishAt) {
       finish();
@@ -268,7 +268,6 @@ banner.addEventListener('click', event => {
   const observer = new ResizeObserver(resize);
   observer.observe(banner);
   banner.classList.add('playing');
-  readyTimeout = setTimeout(finish, 3500);
   motion.addEventListener('change', event => {
     if (event.matches && !stopped) {
       banner.classList.remove('revealing');
@@ -282,9 +281,7 @@ banner.addEventListener('click', event => {
     ...Array.from(banner.querySelectorAll('img'), img => img.decode().catch(() => {}))
   ]).then(() => {
     if (stopped) return;
-    clearTimeout(readyTimeout);
     resize();
-    start = performance.now();
     frameRequest = requestAnimationFrame(tick);
   }).catch(finish);
 })();
