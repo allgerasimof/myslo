@@ -20,15 +20,13 @@ html,body{height:100%;margin:0;overflow:hidden}
 .footer{grid-area:footer}
 .slot{position:relative;width:100%;height:100%;min-width:0;min-height:0}
 img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
-.footer{display:flex;flex-direction:column;justify-content:end;align-items:flex-start;width:max-content;max-width:100%;margin-inline:auto;font:500 clamp(9px,min(6.6cqw,3.8cqh),17px)/1.14 Arial,sans-serif}
-.footer::before{content:"";width:1.55em;height:.13em;background:currentColor;margin-bottom:.42em}
-.footer span{display:block}
+.footer img{object-position:center bottom}
 .layer{position:absolute;inset:0;opacity:0;transform:translateY(3%) scale(.98);transition:opacity .42s ease,transform .52s cubic-bezier(.2,.7,.25,1)}
 .layer.active{opacity:1;transform:none;z-index:1}
 @container (min-aspect-ratio: 9/10){
   .layout{grid-template:"logos photo" 18% "headline photo" minmax(0,1fr) "footer photo" 17% / minmax(0,1fr) minmax(0,1fr);gap:0 2cqw;padding:4cqh 3cqw}
   .logos img,.headline img{object-position:left center}
-  .footer{margin-inline:0;font-size:clamp(9px,min(3.2cqw,4.6cqh),22px)}
+  .footer img{object-position:left bottom}
   .photo img{object-position:center}
 }
 @media (prefers-reduced-motion:reduce){
@@ -50,7 +48,7 @@ img{display:block;width:100%;height:100%;object-fit:contain;object-position:cent
       <img class="layer" src="assets/photo-2.png" alt="">
       <img class="layer" src="assets/photo-3.png" alt="">
     </div>
-    <div class="slot footer"><span>Самая полная информация</span><span>о новостройках</span></div>
+    <div class="slot footer"><img src="assets/footer-avenir.svg" alt="Самая полная информация о новостройках"></div>
   </div>
 </a>
 <script nonce="%request.eid1%">
