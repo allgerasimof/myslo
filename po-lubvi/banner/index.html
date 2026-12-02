@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Адрес. Тула · ЖК «По любви»</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+.banner{position:relative;display:block;width:100%;height:100%;overflow:hidden;container-type:size;background:#4056a5 url(assets/lines.png) center/cover no-repeat;color:#fff}
+.layout{position:absolute;inset:0;display:grid;grid-template:"logos" 12% "headline" 25% "photo" minmax(0,1fr) "footer" 10% / minmax(0,1fr);padding:3cqh 4cqw 2.5cqh;align-items:center}
+.logos{grid-area:logos}
+.headline{grid-area:headline}
+.photo{grid-area:photo}
+.footer{grid-area:footer}
+.slot{position:relative;width:100%;height:100%;min-width:0;min-height:0}
+img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.footer img{object-position:center bottom}
+.layer{position:absolute;inset:0;opacity:0;transform:translateY(3%) scale(.98);transition:opacity .42s ease,transform .52s cubic-bezier(.2,.7,.25,1)}
+.layer.active{opacity:1;transform:none;z-index:1}
+@container (min-aspect-ratio: 9/10){
+  .layout{grid-template:"logos photo" 18% "headline photo" minmax(0,1fr) "footer photo" 17% / minmax(0,1fr) minmax(0,1fr);gap:0 2cqw;padding:4cqh 3cqw}
+  .logos img,.headline img,.footer img{object-position:left center}
+  .footer img{object-position:left bottom}
+  .photo img{object-position:center}
+}
+@media (prefers-reduced-motion:reduce){.layer{transition:none;transform:none}}
+</style>
+</head>
+<body>
+<a class="banner" href="%banner.reference_mrc_user1%" target="%banner.target%" rel="noopener noreferrer" aria-label="Адрес. Тула. Узнать о ЖК «По любви»">
+  <div class="layout" aria-hidden="true">
+    <div class="slot logos"><img src="assets/logos.png" alt=""></div>
+    <div class="slot headline">
+      <img class="layer active" src="assets/question.png" alt="">
+      <img class="layer" src="assets/answer.png" alt="">
+    </div>
+    <div class="slot photo">
+      <img class="layer active" src="assets/photo-1.png" alt="">
+      <img class="layer" src="assets/photo-2.png" alt="">
+      <img class="layer" src="assets/photo-3.png" alt="">
+    </div>
+    <div class="slot footer"><img src="assets/footer.png" alt=""></div>
+  </div>
+</a>
+<script nonce="%request.eid1%">
+(function () {
+  const banner = document.querySelector('.banner');
+  const photos = document.querySelectorAll('.photo .layer');
+  const headlines = document.querySelectorAll('.headline .layer');
+  const durations = [3400, 3400, 5000];
+  let frame = 0;
+  let timer;
+
+  function showFrame(index) {
+    photos[frame].classList.remove('active');
+    frame = index;
+    photos[frame].classList.add('active');
+    headlines[0].classList.toggle('active', frame < 2);
+    headlines[1].classList.toggle('active', frame === 2);
+  }
+
+  function schedule() {
+    timer = setTimeout(function () {
+      showFrame((frame + 1) % photos.length);
+      schedule();
+    }, durations[frame]);
+  }
+
+  banner.addEventListener('click', function (event) {
+    if (banner.getAttribute('href').startsWith('%')) event.preventDefault();
+  });
+
+  window.addEventListener('load', function () {
+    document.addEventListener('visibilitychange', function () {
+      clearTimeout(timer);
+      if (!document.hidden) schedule();
+    });
+    if (!document.hidden) schedule();
+  }, {once:true});
+})();
+</script>
+</body>
+</html>
