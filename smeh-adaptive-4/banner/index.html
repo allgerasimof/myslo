@@ -175,7 +175,9 @@ banner.addEventListener('click', event => {
   const lerp = (a, b, t) => a + (b - a) * t;
   const revealAt = 2940;
   const finishAt = 3270;
-  let width, height, start, frameRequest, stopped = false;
+  const maxFrameStep = 50;
+  let width, height, previousFrame, frameRequest, stopped = false;
+  let elapsed = 0;
 
   function resize() {
     width = banner.clientWidth;
@@ -251,8 +253,9 @@ banner.addEventListener('click', event => {
   }
 
   function tick(now) {
-    start ??= now;
-    const elapsed = now - start;
+    // Keep the remaining poses visible after the browser pauses rendering.
+    elapsed += Math.min(now - (previousFrame ?? now), maxFrameStep);
+    previousFrame = now;
     if (elapsed >= finishAt) {
       finish();
       return;
