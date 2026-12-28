@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Счастье моё · Зима · Адрес. Тула</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#202e66;overflow:hidden}
+a{display:grid;width:100vw;height:100vh;grid-template-columns:52.65% 1fr;grid-template-rows:25% 45% 30%;place-items:center;--width:min(39vw,59vh)}
+.scene{position:relative;width:100%;height:100%;overflow:hidden;grid-area:1/1/4/2;border-top-right-radius:15vw;background:url(assets/family.jpg) 50% 37% / cover}
+.slide{display:none;position:absolute;top:0;bottom:0;left:0;right:0;background:50% 35% / cover}
+.tower{background-image:url(assets/tower.jpg)}.court{background-image:url(assets/court.jpg)}.family{background-image:url(assets/family.jpg)}
+video{position:relative;pointer-events:none;width:100%;height:100%;display:block;object-fit:cover;object-position:50% 35%;opacity:0}
+.playing video{opacity:1}
+img{display:block;width:100%}
+.brands,.title,.cta{width:var(--width)}
+.title{width:calc(var(--width)*.983)}
+.cta{position:relative;border-radius:100vw;background:#ff9a4f;display:grid;place-items:center;overflow:hidden}
+.cta:before{content:"";padding-top:18.68%;width:100%}.cta img{position:absolute;width:89.37%;left:5.315%;top:50%;transform:translateY(-50%)}
+@media(min-aspect-ratio:17/10){
+ a{grid-template-columns:1fr 42%;--width:min(36vw,65vh)}
+}
+@media(min-aspect-ratio:21/10){
+ a{grid-template-columns:min(38vw,151vh) 1fr 1fr;grid-template-rows:1fr 1fr;--width:min(27vw,102vh)}
+ .scene{grid-row:1/3;border-top-right-radius:min(11vw,44vh)}
+ .title{grid-area:1/2/3/3}
+ .brands{align-self:end;margin-bottom:8vh}
+ .cta{align-self:start;margin-top:8vh}
+}
+@media(max-aspect-ratio:13/10){
+ a{grid-template-columns:54% 1fr;grid-template-rows:17% 61% 22%;--width:min(80vw,68vh)}
+ .scene{grid-area:2/1/3/2;border-top-right-radius:15.5vw}
+ .brands,.cta{grid-column:1/3}
+ .title{width:39vw}
+}
+.portrait{display:none}
+@media(max-aspect-ratio:4/5){
+ a{grid-template-columns:100%;grid-template-rows:11.667vh clamp(39vh,calc(69vh - 43.333vw),min(53vh,134vw)) 1fr calc(7vh + 14vw);--width:min(86.667vw,55vh)}
+ .brands{grid-area:1/1}
+ .scene{grid-area:2/1;border-top-right-radius:28vw;background-image:url(assets/p14.jpg);background-position:32% 40%}
+ video{object-position:32% 42%}
+ .tower{background-image:url(assets/p0.jpg)}
+ .court{background-image:url(assets/p6.jpg)}
+ .family{background-image:url(assets/p14.jpg);background-position:32% 40%}
+ .title:not(.portrait){display:none}
+ .portrait{display:block;grid-area:3/1;width:var(--width)}
+ .cta{grid-area:4/1;align-self:start;margin-top:1.167vh}
+ .cta:before{padding-top:18.85%}
+ .cta img{width:88%;left:6%}
+}
+@media(max-aspect-ratio:21/50){
+ .scene,.family{background-image:url(assets/family.jpg);background-position:50% 40%}
+ .tower{background-image:url(assets/tower.jpg)}
+ .court{background-image:url(assets/court.jpg)}
+ video{object-position:50% 38%}
+}
+@media(max-aspect-ratio:4/5) and (prefers-reduced-motion:no-preference){
+ a:not(.run) .scene.scene{background-image:url(assets/p0.jpg)}
+}
+@media(max-aspect-ratio:21/50) and (prefers-reduced-motion:no-preference){
+ a:not(.run) .scene.scene{background-image:url(assets/tower.jpg)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .fallback .slide{display:block;animation:pan 15s linear infinite both}.fallback .court{animation-delay:5s}.fallback .family{animation-delay:10s}
+ @keyframes pan{0%{opacity:0;transform:scale(1)}1%,33.33%{opacity:1}34.33%,100%{opacity:0;transform:scale(1.13)}}
+ .run .title img{animation:rise 15s infinite both}
+ .run .title img:nth-child(2){animation-delay:.19s}
+ .run .title img:nth-child(3){animation-delay:.38s}
+ .run .title img:nth-child(4){animation-delay:.57s}
+ .run .cta{animation:open 15s infinite both}
+ .run .cta img{animation:label 15s infinite both}
+}
+@keyframes rise{0%,96%,100%{opacity:0;transform:translateY(45%)} 2.6%,95%{opacity:1;transform:none}}
+@keyframes open{0%,6%,100%{clip-path:inset(50% 90% 50% 10% round 99px)}7.5%{clip-path:inset(0 81% 0 0 round 99px)}11%,98%{clip-path:inset(0 round 99px)}}
+@keyframes label{0%,8%,100%{opacity:0}11%,98%{opacity:1}}
+.paused *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:no-preference){a:not(.run) .scene{background-image:url(assets/tower.jpg)}a:not(.run) .title,a:not(.run) .cta{opacity:0}}
+#snow{position:absolute;inset:0;left:0;top:0;width:100%;height:100%;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#snow{display:none}}
+</style>
+</head>
+<body>
+<a href="%banner.reference_mrc_user1%" target="%banner.target%" rel="noopener noreferrer" aria-label="Счастье моё. Идеальный дом для счастливой семьи! Всё о квартале в проекте Адрес">
+<div class="scene"><div class="slide tower"></div><div class="slide court"></div><div class="slide family"></div><video disablepictureinpicture muted playsinline loop preload="auto"></video></div>
+<img class="brands" src="assets/brands.png" alt="">
+<div class="title"><img src="assets/title0.png" alt=""><img src="assets/title68.png" alt=""><img src="assets/title130.png" alt=""><img src="assets/title194.png" alt=""></div>
+<div class="title portrait"><img src="assets/row1.png" alt=""><img src="assets/row2.png" alt=""><img src="assets/line3.png" alt=""></div>
+<div class="cta"><img src="assets/action.png" alt=""></div>
+<canvas id="snow" aria-hidden="true"></canvas></a>
+<script nonce="%request.eid1%">
+const ad=document.querySelector('a'),film=document.querySelector('video');
+ad.addEventListener('click',e=>{if(ad.getAttribute('href').startsWith('%'))e.preventDefault()});
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+film.muted=true;
+function fallback(){if(!motion.matches){ad.classList.remove("playing");ad.classList.add("run","fallback")}}
+film.addEventListener("playing",()=>{ad.classList.remove("fallback");ad.classList.add("playing","run")});
+film.addEventListener("error",fallback);
+function update(){
+ const stop=motion.matches||document.hidden;
+ if(stop)film.pause();
+ if(motion.matches)ad.classList.remove("playing","run","fallback");
+ if(!stop)film.play().catch(e=>{if(e.name!=="AbortError"&&!document.hidden)fallback()});
+ ad.classList.toggle("paused",stop);
+}
+const narrow=matchMedia("(max-aspect-ratio:21/50)");
+narrow.addListener(selectVideo);
+const portrait=matchMedia('(max-aspect-ratio:4/5)');
+function selectVideo(){
+ film.src=portrait.matches&&!narrow.matches?'assets/portrait.mp4':'assets/film.mp4';
+ update();
+}
+portrait.addListener(selectVideo);
+motion.addListener(update);
+document.addEventListener('visibilitychange',update);
+selectVideo();
+setTimeout(()=>{if(!ad.classList.contains("playing"))fallback()},1800);
+// Snow is already present in the footage. Clip particles to the rest of the creative.
+const canvas=document.getElementById('snow'),ctx=canvas.getContext('2d');
+const scene=ad.querySelector('.scene');
+const sprite=document.createElement('canvas');
+sprite.width=sprite.height=32;
+const brush=sprite.getContext('2d'),g=brush.createRadialGradient(16,16,0,16,16,16);
+g.addColorStop(0,'rgba(255,255,255,.95)');
+g.addColorStop(.38,'rgba(245,248,255,.65)');
+g.addColorStop(1,'rgba(226,239,255,0)');
+brush.fillStyle=g;
+brush.fillRect(0,0,32,32);
+let flakes=[],last=0,frameId=0;
+function sizeSnow(){
+ const w=innerWidth,h=innerHeight;
+ canvas.width=w;canvas.height=h;
+ const r=scene.getBoundingClientRect();
+ const radius=Math.min(parseFloat(getComputedStyle(scene).borderTopRightRadius)||0,r.width,r.height);
+ ctx.beginPath();ctx.rect(0,0,w,h);
+ ctx.moveTo(r.left,r.top);ctx.lineTo(r.right-radius,r.top);
+ if(radius)ctx.arcTo(r.right,r.top,r.right,r.top+radius,radius);
+ ctx.lineTo(r.right,r.bottom);ctx.lineTo(r.left,r.bottom);ctx.closePath();ctx.clip('evenodd');
+ const scale=Math.min(1.4,Math.max(.7,h/600));
+ flakes=Array.from({length:Math.min(290,Math.ceil(w*h/3100))},()=>{
+  const z=Math.random()**2;
+  return {x:Math.random()*(w+32)-16,y:Math.random()*(h+32)-16,
+   size:(3+z*13)*scale,speed:(32+z*58)*scale,phase:Math.random()*6.28,alpha:.09+Math.random()*.15-z*.055};
+ });
+}
+function fall(now){
+ frameId=requestAnimationFrame(fall);
+ if(now-last<32)return;
+ const dt=Math.min(.07,(now-last)/1000);last=now;
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ for(const p of flakes){
+  p.y+=p.speed*dt;p.x-=p.speed*(.36+.2*Math.sin(now*.001+p.phase))*dt;
+  if(p.y>canvas.height+16)p.y=-16;
+  if(p.x< -16)p.x=canvas.width+16;
+  ctx.globalAlpha=p.alpha;ctx.drawImage(sprite,p.x,p.y,p.size*.8,p.size);
+ }
+}
+function snowState(){
+ cancelAnimationFrame(frameId);
+ if(!document.hidden&&!motion.matches){last=0;frameId=requestAnimationFrame(fall)}
+}
+sizeSnow();snowState();
+window.addEventListener('resize',sizeSnow);
+motion.addListener(snowState);document.addEventListener('visibilitychange',snowState);
+</script>
+</body></html>
+
